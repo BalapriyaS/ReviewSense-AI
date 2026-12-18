@@ -1,0 +1,6 @@
+{
+  "name": "ReviewSense AI",
+  "description": "Amazon Product Review Sentiment Analysis powered by NLP, TF-IDF feature extraction, Logistic Regression, and Multinomial Naive Bayes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
