@@ -1,123 +1,176 @@
-# ReviewSense AI — Amazon Product Review Sentiment Analysis
+# ReviewSense AI
+### Amazon Product Review Sentiment Analysis
 
-**Turning Customer Feedback into Meaningful Insights.**
+ReviewSense AI is an intelligent sentiment analysis platform that uses Natural Language Processing (NLP) and Machine Learning to analyze Amazon product reviews, classify customer opinions, identify sentiment patterns, and generate meaningful insights from textual feedback.
 
-ReviewSense AI is an end-to-end machine learning web application that classifies Amazon product reviews as **Positive** or **Negative** using Natural Language Processing (NLP), TF-IDF feature extraction, Logistic Regression, and Multinomial Naive Bayes.
+## 1. Project Overview
 
----
+Online shopping platforms receive thousands of customer reviews, making it difficult to manually understand customer satisfaction and product perception. ReviewSense AI automates this process by analyzing review text, identifying emotional polarity, and presenting structured sentiment insights.
 
-## Problem Statement
+The platform transforms unstructured customer feedback into actionable information through text preprocessing, machine learning-based classification, and interactive visualizations.
 
-Online shopping platforms receive thousands of customer reviews every day. Manually reading and categorizing these opinions is slow, inconsistent, and difficult to scale. ReviewSense AI automates sentiment classification using a transparent, reproducible machine learning pipeline.
+## 2. Problem Statement
 
-## Objectives
+Customer reviews contain valuable information about product quality, usability, pricing, and customer experience. However, manually examining large volumes of reviews is time-consuming and inefficient.
 
-1. Ingest and validate real Amazon product review datasets in CSV format.
-2. Clean raw review text through a reproducible NLP preprocessing pipeline.
-3. Convert cleaned text into numerical feature vectors using TF-IDF **after** splitting train and test sets (preventing data leakage).
-4. Train and store both **Logistic Regression** and **Multinomial Naive Bayes** classifiers.
-5. Generate real single-review and batch CSV sentiment predictions with probability confidence scores and term-level explanations.
-6. Evaluate both models on held-out test data using Accuracy, Precision, Recall, F1-score, confusion matrices, and classification reports.
+Traditional rating-based systems cannot fully capture the actual opinions expressed in review text. An intelligent system is needed to understand textual feedback, classify sentiment, and summarize overall customer perception.
 
-## Key Features
+## 3. Project Objectives
 
-- **Overview Dashboard**: Live counts, sentiment distribution chart, workflow progress, current model status, and recent activity.
-- **Dataset Explorer**: Drag-and-drop CSV upload, missing value and duplicate audits, column mapping, configurable rating-to-sentiment conversion (e.g., 4–5 Positive, 1–2 Negative, 3 Excluded/Mapped), and searchable/filterable preview table.
-- **Text Preprocessing**: Lowercasing, HTML entity/tag stripping, URL and special character removal, whitespace normalization, tokenization, and stopword removal (with optional negation preservation), plus side-by-side before/after comparison.
-- **TF-IDF Feature Extraction**: Configurable `max_features`, n-gram range, train/test split ratio, and `random_state`; displays vocabulary size, matrix dimensions, sparsity, and sample weighted feature rows.
-- **Model Training**: Trains both Logistic Regression and Multinomial Naive Bayes using an 80:20 stratified split by default. Allows hyperparameter tuning and active model selection.
-- **Sentiment Prediction**: Single-review prediction with probability breakdown and term contribution weights, plus batch CSV prediction with downloadable results CSV.
-- **Model Evaluation**: Held-out test metrics (Accuracy, Precision, Recall, F1-score), interactive confusion matrices, full classification reports, and side-by-side comparison charts.
+- Develop an NLP-based system for analyzing Amazon product reviews.
+- Automatically classify reviews into Positive, Negative, and Neutral categories.
+- Apply text preprocessing techniques to improve classification quality.
+- Use machine learning algorithms for sentiment prediction.
+- Visualize customer sentiment distribution and review patterns.
+- Generate meaningful insights from customer feedback.
+- Provide an interactive interface for analyzing individual and multiple reviews.
 
-## Technology Stack
+## 4. Features
 
-- **Frontend**: React, TypeScript, Tailwind CSS, Lucide React, Recharts, PapaParse
-- **Backend (Python)**: FastAPI, Uvicorn, Pydantic, Pandas, NumPy, Scikit-learn, NLTK, Joblib
-- **Live Preview Runtime**: Node.js Express server implementing the exact mathematical TF-IDF, Logistic Regression (L2-regularized gradient optimization), and Multinomial Naive Bayes (Laplace-smoothed log-space) algorithms so the app executes real ML directly in browser-hosted containers without requiring pip.
+- **Review Analysis:** Accepts customer reviews for automated sentiment classification.
+- **Sentiment Classification:** Identifies reviews as Positive, Negative, or Neutral.
+- **Text Preprocessing:** Handles text cleaning, tokenization, stopword removal, and normalization, depending on the implemented pipeline.
+- **Machine Learning Prediction:** Uses trained classification models to predict review sentiment.
+- **Dataset Analysis:** Processes multiple Amazon product reviews.
+- **Sentiment Dashboard:** Displays overall sentiment statistics and distribution.
+- **Data Visualization:** Presents sentiment patterns through charts and graphs.
+- **Interactive Interface:** Allows users to submit reviews and explore prediction results.
+- **Customer Feedback Insights:** Helps understand general customer opinions and product perception.
 
-## Dataset Requirements
+## 5. Technology Stack
 
-Upload any CSV containing:
-- A **review text** column (e.g., `reviewText`, `review`, `text`, `body`).
-- Either a **sentiment label** column (`positive`/`negative` or `1`/`0`) or a **numeric rating** column (`1`–`5`).
+| Component | Technologies |
+|---|---|
+| Programming Language | Python |
+| Data Processing | Pandas, NumPy |
+| Natural Language Processing | NLTK |
+| Machine Learning | Scikit-learn |
+| Text Vectorization | TF-IDF |
+| Data Visualization | Matplotlib |
+| Frontend | Streamlit |
+| Dataset | Amazon Product Reviews (CSV) |
 
-Refer to `sample_reviews_format.csv` for a minimal schema example. No dataset is silently loaded or trained automatically.
+*The technology stack should be adjusted to match the libraries and frameworks actually used in the implementation.*
 
-## Machine Learning Methodology
+## 6. System Architecture Diagram
 
-1. **Train/Test Split Before Vectorization**: The dataset is split (default 80% training / 20% test, stratified when both classes have at least 2 samples) with a fixed `random_state` **before** fitting the TF-IDF vectorizer.
-2. **TF-IDF Vectorization**: Fitted strictly on training text (`fit_transform`), then applied to test and prediction text (`transform`) to prevent data leakage.
-3. **Logistic Regression**: L2-regularized binary classifier outputting calibrated class probabilities.
-4. **Multinomial Naive Bayes**: Generative probabilistic text classifier with Laplace smoothing (`alpha`).
-5. **Evaluation**: All metrics (Accuracy, Precision, Recall, F1-score, Confusion Matrix, Classification Report) are computed exclusively on the held-out test set.
+The system follows a structured pipeline:
 
-## System Architecture
+1. User submits a product review or uploads a review dataset.
+2. Review text is passed to the preprocessing module.
+3. Cleaned text is converted into numerical features.
+4. The trained machine learning model performs sentiment classification.
+5. Predictions are processed and stored or displayed.
+6. The dashboard presents sentiment statistics and visualizations.
+
+## 7. Sentiment Analysis Workflow
+
+**Input → Preprocessing → Feature Extraction → Model Prediction → Sentiment Classification → Visualization**
+
+- **Input:** Amazon product review text.
+- **Preprocessing:** Text cleaning and normalization.
+- **Feature Extraction:** TF-IDF or another implemented vectorization technique.
+- **Classification:** Machine learning model predicts sentiment.
+- **Output:** Positive, Negative, or Neutral classification.
+- **Visualization:** Displays sentiment distribution and analysis results.
+
+## 8. Installation & Environment Configuration
+
+Clone the repository:
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+Navigate to the project directory:
+
+```bash
+cd ReviewSense-AI
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Activate the environment:
+
+**Windows:**
+```bash
+venv\Scripts\activate
+```
+
+**Linux / macOS:**
+```bash
+source venv/bin/activate
+```
+
+## 9. Install Dependencies
+
+Install the required Python packages:
+
+```bash
+pip install -r requirements.txt
+```
+
+## 10. Running the Application
+
+Launch the application:
+
+```bash
+streamlit run app.py
+```
+
+The application will be available at:
 
 ```text
-backend/
-  app.py              # FastAPI REST endpoints
-  dataset_handler.py  # CSV validation, column mapping, stats
-  preprocessing.py    # NLTK + regex NLP pipeline
-  model_training.py   # Leakage-free TF-IDF + LR & MNB training
-  prediction.py       # Single & batch inference with term explanations
-  evaluation.py       # Test-set metrics & confusion matrix
-  requirements.txt    # Python dependencies
-
-server/
-  mlEngine.ts         # Exact mathematical ML engine for Node.js runtime
-server.ts             # Express API + Vite dev/production server
-
-src/
-  components/         # Sidebar, layout shell, reusable UI primitives
-  pages/              # 7 modular workflow pages
-  services/           # REST API client
-  types/              # Shared TypeScript interfaces
-  App.tsx             # Navigation shell and state hydration
+http://localhost:8501
 ```
 
-## Local Setup Instructions (Windows & VS Code)
+## 11. Model Evaluation
 
-### Prerequisites
-- Python 3.10+ installed and added to `PATH`
-- Node.js 18+ installed
-- VS Code
+The sentiment classification model can be evaluated using:
 
-### 1. Start the Python FastAPI Backend
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Confusion Matrix
 
-Open a terminal in VS Code inside the project root:
+These metrics help assess the model's ability to classify customer reviews correctly.
 
-```powershell
-cd backend
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn app:app --reload --port 8000
-```
+## 12. Testing
 
-The FastAPI interactive API documentation will be available at `http://localhost:8000/docs`.
+Testing includes:
 
-### 2. Start the Frontend (Connecting to FastAPI)
+- Review text preprocessing validation.
+- Sentiment prediction testing.
+- Model performance evaluation.
+- Dataset loading and validation.
+- Application interface testing.
 
-Open a second terminal in VS Code inside the project root:
+## 13. Applications
 
-```powershell
-npm install
-# Optionally point the Vite proxy/app to the FastAPI backend:
-# set FASTAPI_URL=http://127.0.0.1:8000
-npm run dev
-```
+- Amazon product feedback analysis.
+- Customer satisfaction monitoring.
+- Product review classification.
+- E-commerce market research.
+- Understanding customer opinions and preferences.
+- Supporting product improvement decisions.
 
-Visit `http://localhost:3000` in your browser.
+## 14. Limitations & Future Scope
 
-### Note on Google Colab
-You can import `backend/preprocessing.py`, `backend/model_training.py`, `backend/prediction.py`, and `backend/evaluation.py` directly into a Colab notebook to run experiments on large Amazon review CSVs.
+**Limitations:**
+- Prediction quality depends on dataset quality and model performance.
+- Sarcasm and context-dependent expressions may be difficult to classify.
+- Domain-specific words may affect prediction accuracy.
+- Results may not represent every customer's opinion.
 
-## Screenshots
-
-- *Add Overview Dashboard screenshot here after running locally.*
-- *Add Dataset Explorer & Preprocessing comparison screenshots here.*
-- *Add Model Evaluation & Prediction screenshots here.*
-
-## License
-
-MIT License
+**Future Scope:**
+- Aspect-based sentiment analysis.
+- Multilingual review classification.
+- Emotion detection from customer feedback.
+- Automatic review summarization.
+- Comparison of sentiment across product categories.
+- Integration with live product review sources through authorized APIs.
